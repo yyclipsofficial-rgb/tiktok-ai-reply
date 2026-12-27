@@ -1,12 +1,14 @@
 # TikTok AI Reply
 
-Starter project for generating varied Egyptian Arabic replies to TikTok comments.
+A Node.js starter for Egyptian Arabic comment-reply suggestions and manual review.
 
-## Current status
-- Reply engine for greetings, thanks, questions, and general comments.
-- Basic link/spam moderation and duplicate-text suppression (in-memory prototype).
-- Local dry-run API that suggests replies but does not publish comments.
-- TikTok webhook route remains a placeholder until an authorized integration is configured.
+## Features
+- Arabic reply suggestions for greetings, thanks, questions, and general comments.
+- Basic link/spam moderation.
+- Responsive Arabic dashboard at the app root (`/`).
+- Add test comments, regenerate a suggestion, approve locally, or reject.
+- Local JSON persistence in `data/comments.json` (excluded from Git).
+- Automated Node.js tests through GitHub Actions.
 
 ## Run locally
 Requires Node.js 20+.
@@ -17,15 +19,16 @@ cp .env.example .env
 npm start
 ```
 
-Health check: `GET /health`
+Open `http://localhost:3000`.
 
-Test a suggested reply:
+## API
+- `GET /health`
+- `GET /api/comments`
+- `GET /api/stats`
+- `POST /api/comments` with JSON `{"text":"أهلا بيك"}`
+- `POST /api/comments/:id/approve`
+- `POST /api/comments/:id/reject`
+- `POST /api/comments/:id/regenerate`
 
-```bash
-curl -X POST http://localhost:3000/test/reply \
-  -H "Content-Type: application/json" \
-  -d '{"comment":"شكراً على الفيديو"}'
-```
-
-## Security
-Never commit TikTok passwords, session cookies, or access tokens. Automatic reading or posting must use an authorized integration with the required permissions. Until then, the app stays in dry-run mode and never posts replies.
+## Important integration boundary
+This version is a working local prototype for composing and reviewing replies. It does not log into TikTok, read private account data, or publish replies. The webhook endpoint is deliberately disabled until a permitted provider, authentication, and webhook verification are configured. Do not use passwords, browser cookies, or session tokens. Do not commit secrets.
